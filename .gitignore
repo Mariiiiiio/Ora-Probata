@@ -1,0 +1,26 @@
+# Runtime data: the ntfy channel, simulated accounts, chat transcripts, saved reports, logs, usage counts
+/data
+
+# Environment and caches
+/.venv
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+
+# Tool sessions
+.claude/
+.playwright-mcp/
+
+# Third-party clone (https://github.com/goldmansachs/gs-quant), installed by requirements.txt as -e ./gs-quant
+/gs-quant
+
+# Downloaded market data: rebuilt by the research loaders (research/load*.py, pionex_hist*.py, r43 events-fetch)
+/research/data
+
+# Copies of code and runtime data made before git existed, and raw third-party news text
+research/review_out/backup-*/
+research/review_out/review-backup-*/
+research/review_out/r44-yahoo-raw.json
+research/review_out/r44-replay-events.jsonl
+research/review_out/r45-yahoo-raw.json

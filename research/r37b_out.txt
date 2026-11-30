@@ -1,0 +1,22 @@
+news gap-ups (design set, live rule): 288 trades in 78 months | per trade +0.0284 | month-clustered t 1.22 (excess over drift +0.0108, clustered t 0.27)
+news gap-ups (Pionex-only names): 371 trades in 84 months | per trade +0.0721 | month-clustered t 1.37 (excess +0.0293, clustered t -0.51)
+today: earnings gaps + graded dips 0.958
++ news gaps, full risk 0.915
++ news gaps, half risk 0.953
+earnings + news gaps only 0.999
+earnings gaps only 1.003
+                           variant  cagr  sharpe    mdd  sh_13_19  sh_20_26  rsiA  pead  news
+today: earnings gaps + graded dips 0.071   0.958 -0.133     0.934     0.983 308.0   180   NaN
+            + news gaps, full risk 0.078   0.915 -0.132     1.045     0.859 279.0   157  95.0
+            + news gaps, half risk 0.076   0.953 -0.110     1.030     0.919 298.0   181 122.0
+         earnings + news gaps only 0.073   0.999 -0.138     1.071     0.973   NaN   166  97.0
+                earnings gaps only 0.060   1.003 -0.137     1.010     1.000   NaN   197   NaN
+
+by US heat budget:
+ heat     variant  cagr  sharpe    mdd  sh_13_19  sh_20_26  rsiA  pead  news
+  2.0       today 0.071   0.958 -0.133     0.934     0.983   308   180   NaN
+  2.0 + news full 0.078   0.915 -0.132     1.045     0.859   279   157  95.0
+  3.0       today 0.094   1.032 -0.167     1.049     1.045   492   240   NaN
+  3.0 + news full 0.111   1.048 -0.171     1.162     1.018   468   220 119.0
+  4.0       today 0.104   1.020 -0.192     1.036     1.044   574   268   NaN
+  4.0 + news full 0.119   0.990 -0.182     1.121     0.970   546   243 147.0

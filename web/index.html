@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ora Probata</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+  // apply saved theme + up/down colour convention before first paint
+  try {
+    const t = JSON.parse(localStorage.getItem("theme")), u = JSON.parse(localStorage.getItem("updown"));
+    if (t) document.documentElement.dataset.theme = t;
+    if (u) document.documentElement.dataset.updown = u;
+  } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="/static/style.css?v=75">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="主選單">
+    <div class="brand"><span class="brand-mark"><i class="ph-fill ph-chart-line-up"></i></span>Ora Probata</div>
+    <button class="nav-btn" data-view="market"><i class="ph ph-sun-horizon"></i>今日<kbd>1</kbd></button>
+    <button class="nav-btn" data-view="radar"><i class="ph ph-broadcast"></i>即時雷達<kbd>2</kbd></button>
+    <button class="nav-btn" data-view="review"><i class="ph ph-notebook"></i>復盤<kbd>3</kbd></button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn" data-view="stocks"><i class="ph ph-list-bullets"></i>股票清單<kbd>4</kbd></button>
+    <button class="nav-btn" data-view="ticker"><i class="ph ph-chart-line"></i>個股分析<kbd>5</kbd></button>
+    <button class="nav-btn" data-view="sim"><i class="ph ph-briefcase"></i>模擬帳戶<kbd>6</kbd></button>
+    <button class="nav-btn" data-view="events"><i class="ph ph-megaphone"></i>公司事件<kbd>7</kbd></button>
+    <div class="side-foot">計算引擎 gs-quant，行情來源 Yahoo Finance（日線）與 Pionex 公開盤口。僅供研究，不構成投資建議。</div>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <button class="search" id="openPal" aria-label="搜尋代號或指令"><i class="ph ph-magnifying-glass"></i><span>搜尋代號或指令</span><kbd>⌘K</kbd></button>
+      <div class="clock" id="clock" aria-live="polite"></div>
+      <div class="top-actions">
+        <span class="fresh" id="fresh"></span>
+        <button class="icon-btn bell" id="bellBtn" title="即時雷達警報"><i class="ph ph-bell"></i><span class="dotc" id="bellN" hidden></span></button>
+        <button class="icon-btn" id="autoBtn" aria-pressed="false" title="自動更新（每 5 分鐘）"><i class="ph ph-timer"></i></button>
+        <button class="icon-btn" id="refreshBtn" title="重新抓取最新行情"><i class="ph ph-arrows-clockwise"></i></button>
+        <button class="icon-btn" id="settingsBtn" title="帳戶與觀察清單設定"><i class="ph ph-gear-six"></i></button>
+        <button class="icon-btn" id="themeBtn" title="切換深淺色"><i class="ph ph-circle-half"></i></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view" id="v-market"></section>
+      <section class="view" id="v-radar"></section>
+      <section class="view" id="v-review"></section>
+      <section class="view" id="v-stocks"></section>
+      <section class="view" id="v-ticker"></section>
+      <section class="view" id="v-events"></section>
+      <section class="view" id="v-sim">
+        <div id="sim-head"></div>
+        <div class="sim-pane" id="v-fund"></div>
+        <div class="sim-pane" id="v-paper" hidden></div>
+        <div class="sim-pane" id="v-bots" hidden></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="palette" aria-label="指令面板">
+  <input id="pal-q" placeholder="輸入代號（如 NVDA）或功能名稱" autocomplete="off" spellcheck="false" aria-controls="pal-list">
+  <ul id="pal-list" role="listbox"></ul>
+  <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 選擇</span><span><kbd>Enter</kbd> 執行</span><span><kbd>Esc</kbd> 關閉</span></div>
+</dialog>
+
+<dialog id="setDlg"><form method="dialog" class="dlg" id="setForm"></form></dialog>
+<dialog id="chartDlg" aria-label="K 線圖"></dialog>
+<dialog id="chatDlg" aria-label="對話紀錄"></dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="/static/app.js?v=119"></script>
+</body>
+</html>

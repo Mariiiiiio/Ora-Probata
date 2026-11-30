@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 120" width="450" height="120" role="img" aria-label="Ora Probata">
+  <style>
+    .word { fill: #17202b; font: 700 52px -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: -1px; }
+    .sub { fill: #0b7a75; font: 600 52px -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: -1px; }
+    .tile { fill: #0b7a75; }
+    .ink { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .word { fill: #e5eaf0; } .sub { fill: #44bdb3; } .tile { fill: #44bdb3; } .ink { stroke: #11161c; }
+    }
+  </style>
+  <rect class="tile" x="8" y="16" width="88" height="88" rx="22"/>
+  <!-- price line that clears a dashed threshold: an edge that held up -->
+  <path class="ink" d="M26 80 L44 64 L56 72 L78 40" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" d="M68 38 H80 V50" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" d="M26 92 H78" stroke-width="3" stroke-dasharray="5 5" opacity=".6"/>
+  <text x="118" y="78"><tspan class="word">Ora</tspan><tspan class="sub" dx="16">Probata</tspan></text>
+</svg>

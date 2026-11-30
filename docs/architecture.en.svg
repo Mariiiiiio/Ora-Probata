@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Ora Probata architecture">
+    <style>
+:root{--bg:#f3f5f7;--surface:#fff;--ink:#17202b;--muted:#5a6575;--line:#d3d9e1;--accent:#0b7a75;--accent-soft:#dff1ef;--amber:#a86a12;--amber-soft:#f8ecd7}
+@media (prefers-color-scheme:dark){:root{--bg:#11161c;--surface:#19212a;--ink:#e5eaf0;--muted:#97a2b1;--line:#2d3743;--accent:#44bdb3;--accent-soft:#163633;--amber:#e3ab52;--amber-soft:#3a2c15}}
+.bg{fill:var(--surface)}
+.bx{fill:var(--surface);stroke:var(--line);stroke-width:1.2}.bx.core{fill:var(--accent-soft);stroke:var(--accent)}.bx.out{fill:var(--amber-soft);stroke:var(--amber)}.bx.ext{fill:var(--bg)}
+.t{fill:var(--ink);font:600 13px -apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.s{fill:var(--muted);font:11px -apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.m,.col{fill:var(--muted);font:10.5px ui-monospace,Menlo,Consolas,"PingFang TC",monospace}.col{font-size:11px;letter-spacing:.08em}
+.w{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.7}.w.hot{stroke:var(--accent);stroke-width:2;opacity:1}.w.warn{stroke:var(--amber);stroke-width:1.8;opacity:1}
+.ah{fill:var(--muted)}.ah.hot{fill:var(--accent)}.ah.warn{fill:var(--amber)}
+</style><rect class="bg" width="1120" height="640" rx="10"/><defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah hot"/></marker>
+      <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah warn"/></marker>
+    </defs>
+    <text x="16" y="36" class="col">EXTERNAL SOURCES</text>
+    <text x="232" y="36" class="col">INGESTION</text>
+    <text x="480" y="36" class="col">DECISION CORE</text>
+    <text x="790" y="36" class="col">SERVER</text>
+    <text x="966" y="36" class="col">WHAT YOU SEE</text>
+
+    <!-- external -->
+    <rect class="bx ext" x="16" y="60" width="168" height="54" rx="6"/><text x="28" y="82" class="t">Yahoo Finance</text><text x="28" y="100" class="s">Daily bars, financials, news</text>
+    <rect class="bx ext" x="16" y="126" width="168" height="54" rx="6"/><text x="28" y="148" class="t">Pionex REST</text><text x="28" y="166" class="s">~925 pairs, candles, funding</text>
+    <rect class="bx ext" x="16" y="192" width="168" height="54" rx="6"/><text x="28" y="214" class="t">Pionex WebSocket</text><text x="28" y="232" class="s">52 symbols · p50 75 ms</text>
+    <rect class="bx ext" x="16" y="258" width="168" height="54" rx="6"/><text x="28" y="280" class="t">SEC EDGAR</text><text x="28" y="298" class="s">8-K・10-Q・10-K・XBRL</text>
+    <rect class="bx ext" x="16" y="324" width="168" height="54" rx="6"/><text x="28" y="346" class="t">GDELT</text><text x="28" y="364" class="s">Company news lookup</text>
+    <rect class="bx ext" x="16" y="390" width="168" height="54" rx="6"/><text x="28" y="412" class="t">claude CLI</text><text x="28" y="430" class="s">Your own subscription</text>
+
+    <!-- ingestion -->
+    <rect class="bx" x="232" y="60" width="190" height="80" rx="6"/><text x="244" y="82" class="t">app.py data layer</text><text x="244" y="100" class="s">Yahoo daily bars (6 h cache)</text><text x="244" y="116" class="s">Pionex 1D candles, earnings</text><text x="244" y="132" class="m">retries NaN / empty answers</text>
+    <rect class="bx" x="232" y="160" width="190" height="60" rx="6"/><text x="244" y="182" class="t">stream.py</text><text x="244" y="200" class="s">One WebSocket, 0.3 s pacing</text><text x="244" y="214" class="m">backfills 120 1-min bars</text>
+    <rect class="bx" x="232" y="240" width="190" height="70" rx="6"/><text x="244" y="262" class="t">fundamentals.py</text><text x="244" y="280" class="s">Yahoo + SEC quarters merged</text><text x="244" y="296" class="m">daily cache in data/sec/</text>
+    <rect class="bx" x="232" y="330" width="190" height="70" rx="6"/><text x="244" y="352" class="t">news.py</text><text x="244" y="370" class="s">8-K every 10 min, news every 30</text><text x="244" y="386" class="m">→ data/events.jsonl</text>
+
+    <!-- core -->
+    <rect class="bx" x="480" y="60" width="250" height="50" rx="6"/><text x="492" y="82" class="t">engine.py</text><text x="492" y="99" class="s">Pure analytics · gs-quant offline math</text>
+    <rect class="bx core" x="480" y="126" width="250" height="140" rx="6"/>
+    <text x="492" y="150" class="t">radar.py · live radar (the hub)</text>
+    <text x="492" y="172" class="s">1 s: shocks, flip odds, alerts, stops</text>
+    <text x="492" y="190" class="s">20 s: scan signals → open trade plans</text>
+    <text x="492" y="208" class="s">5 min: 24h stats and funding rates</text>
+    <text x="492" y="226" class="s">Runs accounts and the nightly review</text>
+    <text x="492" y="250" class="s">Levels: critical / action / watch / info</text>
+    <rect class="bx" x="480" y="282" width="250" height="50" rx="6"/><text x="492" y="304" class="t">plans.py + learn.py</text><text x="492" y="321" class="s">Entry, stop, exit, size; risk-only rules</text>
+    <rect class="bx" x="480" y="348" width="250" height="50" rx="6"/><text x="492" y="370" class="t">fund.py ・ paper.py ・ bots.py</text><text x="492" y="387" class="s">1.5x fund, momentum account, 3 bots</text>
+    <rect class="bx" x="480" y="414" width="250" height="50" rx="6"/><text x="492" y="436" class="t">review.py</text><text x="492" y="453" class="s">21:00 review; every number is checked</text>
+    <rect class="bx" x="480" y="480" width="250" height="50" rx="6"/><text x="492" y="502" class="t">chat.py</text><text x="492" y="519" class="s">Stock chat, auto notes, growth reports</text>
+
+    <!-- server + outputs -->
+    <rect class="bx" x="790" y="126" width="150" height="140" rx="6"/><text x="802" y="150" class="t">app.py FastAPI</text><text x="802" y="172" class="s">37 routes</text><text x="802" y="190" class="s">SSE /api/live</text><text x="802" y="208" class="s">single-instance lock</text><text x="802" y="250" class="m">uvicorn :8811</text>
+    <rect class="bx" x="966" y="60" width="138" height="232" rx="6"/><text x="978" y="82" class="t">web/ pages</text>
+    <text x="978" y="106" class="s">1 Today</text><text x="978" y="128" class="s">2 Live radar</text><text x="978" y="150" class="s">3 Review</text><text x="978" y="172" class="s">4 Watchlist</text><text x="978" y="194" class="s">5 Stock analysis</text><text x="978" y="216" class="s">6 Paper accounts</text><text x="978" y="238" class="s">7 Company events</text>
+    <text x="978" y="276" class="m">app.js 2,722 lines</text>
+    <rect class="bx out" x="966" y="330" width="138" height="70" rx="6"/><text x="978" y="352" class="t">Push alerts</text><text x="978" y="370" class="s">macOS notifications</text><text x="978" y="386" class="s">ntfy to your phone</text>
+
+    <!-- storage -->
+    <rect class="bx" x="16" y="566" width="1088" height="58" rx="6"/>
+    <text x="28" y="590" class="t">data/ · all state is plain files</text>
+    <text x="28" y="610" class="m">plans.json · fund.json · paper.json · bot-*.json · alerts.jsonl · outcomes.jsonl · calib.jsonl · events.jsonl · review/ · ai_chat/ · sec/ · weekend_5m/ · downtime.jsonl</text>
+
+    <!-- wires -->
+    <path class="w" d="M184,87 L230,92" marker-end="url(#a)"/>
+    <path class="w" d="M184,150 L478,150" marker-end="url(#a)"/>
+    <text x="300" y="157" class="m">polled every 20 s</text>
+    <path class="w hot" d="M184,219 C208,219 208,196 230,196" marker-end="url(#ah)"/>
+    <path class="w hot" d="M422,190 C450,190 450,200 478,200" marker-end="url(#ah)"/>
+    <path class="w" d="M184,285 L230,280" marker-end="url(#a)"/>
+    <path class="w" d="M184,300 C208,300 208,350 230,350" marker-end="url(#a)"/>
+    <path class="w" d="M184,351 L230,368" marker-end="url(#a)"/>
+    <path class="w" d="M422,88 L478,86" marker-end="url(#a)"/>
+    <path class="w" d="M605,110 L605,124" marker-end="url(#a)"/>
+    <path class="w" d="M605,266 L605,280" marker-end="url(#a)"/>
+    <path class="w warn" d="M422,370 C452,370 452,250 478,250" marker-end="url(#aw)"/>
+    <path class="w" d="M422,296 C460,296 456,505 478,505" marker-end="url(#a)"/>
+    <path class="w" d="M184,425 C330,425 330,440 478,440" marker-end="url(#a)"/>
+    <path class="w" d="M330,432 C340,470 400,515 478,515" marker-end="url(#a)"/>
+    <!-- bus from core to app -->
+    <path class="w" d="M730,85 H760 M730,307 H760 M730,373 H760 M730,439 H760 M730,505 H760 M760,85 V505"/>
+    <path class="w hot" d="M730,200 H788" marker-end="url(#ah)"/>
+    <text x="736" y="194" class="m">SSE</text>
+    <path class="w hot" d="M940,196 H964" marker-end="url(#ah)"/>
+    <path class="w warn" d="M730,240 C800,240 870,365 964,365" marker-end="url(#aw)"/>
+    <text x="842" y="300" class="m">severe events · signals</text>
+    <path class="w" d="M605,530 V564" marker-end="url(#a)" marker-start="url(#a)"/>
+    <text x="614" y="552" class="m">read / write</text>
+  </svg>
