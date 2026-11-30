@@ -1,4 +1,4 @@
-// Translates the visible UI text to English at screenshot time (README.en.md images). Load dict.js (window.__T = dict.json), rules.js, then this file as Playwright init scripts.
+// Translates the visible UI text to English at screenshot time (English README images). Load dict.js (window.__T = dict.json), rules.js, then this file as Playwright init scripts.
 (() => {
   const T = window.__T || {};
   const miss = window.__miss = new Set();
